@@ -49,17 +49,21 @@ public final class CleanupPlanner {
                     continue;
                 }
                 FileTime modified = Files.getLastModifiedTime(path, LinkOption.NOFOLLOW_LINKS);
-                if (modified.toInstant().isAfter(now.minus(minimumAge))) {
-                    continue;
-                }
                 candidates.add(new Candidate(path, modified));
             }
         }
 
-        candidates.sort(Comparator.comparing(Candidate::modified).reversed());
-        int from = Math.min(keepNewest, candidates.size());
-        int to = Math.min(candidates.size(), from + maxDeletes);
-        return new Plan(candidates.subList(from, to).stream().map(Candidate::path).toList(), truncated);
+        candidates.sort(Comparator.comparing(Candidate::modified)
+                .thenComparing(candidate -> candidate.path().getFileName().toString()));
+        Instant cutoff = now.minus(minimumAge);
+        int eligibleCount = Math.max(0, candidates.size() - keepNewest);
+        List<Path> files = candidates.stream()
+                .limit(eligibleCount)
+                .filter(candidate -> !candidate.modified().toInstant().isAfter(cutoff))
+                .limit(maxDeletes)
+                .map(Candidate::path)
+                .toList();
+        return new Plan(files, truncated);
     }
 
     private record Candidate(Path path, FileTime modified) {

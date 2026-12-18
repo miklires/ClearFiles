@@ -8,7 +8,7 @@ Keeps Minecraft's log and crash-report folders small without touching saves, con
 - keeps the 3 newest archived logs
 - keeps the 3 newest recognized crash reports
 - removes recognized `.tmp`, `.temp`, `.bak`, and `.old` files only inside `logs` and `crash-reports`
-- ignores files newer than 10 minutes
+- ignores files newer than 10 minutes and starts with the oldest eligible files
 - never scans recursively or follows symbolic links
 - stops after 10,000 directory entries and deletes at most 2,000 files per launch
 - performs cleanup on a background virtual thread after the client starts
@@ -34,8 +34,8 @@ Numeric values are clamped to safe ranges. An unreadable config is preserved as 
 
 ## Requirements
 
-- Minecraft Java Edition 26.3
-- Fabric Loader 0.19.3 or newer
+- Minecraft Java Edition 26.4.1
+- Fabric Loader 0.20.1 or newer
 - Fabric API
 - Java 25
 
