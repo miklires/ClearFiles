@@ -96,7 +96,7 @@ if (curseForgeToken && curseForgeProjectId) {
         apiToken = curseForgeToken
         def mainFile = upload(curseForgeProjectId, tasks.jar)
         mainFile.displayName = "Clear Files ${project.version}"
-        mainFile.releaseType = "release"
+        mainFile.releaseType = "beta"
         mainFile.changelogType = "markdown"
         mainFile.changelog = """Adds Minecraft ${project.minecraft_version} compatibility with Fabric Loader ${project.loader_version}, Fabric API ${project.fabric_version}, and Java 25. Cleans oldest eligible files first and applies retention to the newest archives."""
         mainFile.addGameVersion(project.minecraft_version)

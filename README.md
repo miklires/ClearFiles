@@ -34,7 +34,7 @@ Numeric values are clamped to safe ranges. An unreadable config is preserved as 
 
 ## Requirements
 
-- Minecraft Java Edition 26.4.1
+- Minecraft Java Edition 26.4
 - Fabric Loader 0.20.1 or newer
 - Fabric API
 - Java 25
